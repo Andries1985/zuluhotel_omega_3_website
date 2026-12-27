@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Record Book - Zuluhotel Omega</title>
+<meta name="description" content="Who got there first, the best ever and who leads right now on Zuluhotel Omega.">
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:wght@400;700&display=swap" rel="stylesheet">
+<!--
+  The Record Book. The game writes records.json, a script on the server sends it to GitHub, and this page reads it.
+  To put it in the site: copy the <style>, the <main id="records"> and the <script>. Everything is inside #records, so it won't touch the rest.
+  Colours and fonts are the first lines of the <style>. The address of the file is the first line of the <script>.
+  The page is dark, like the current site. To follow the visitor's light or dark setting: <main id="records" class="auto">.
+-->
+<style>
+#records{--paper:#282828;--ink:#ebdbb2;--soft:#32302f;--line:#504945;--mute:#bdae93;--mark:#fb4934;--gold:#fabd2f;
+  --title:"Old Standard TT",Georgia,serif;--text:system-ui,"Segoe UI",sans-serif;
+  background:var(--paper);color:var(--ink);font:16px/1.5 var(--text);min-height:100vh;padding:clamp(20px,4vw,48px) max(16px,calc((100vw - 1120px)/2))}
+body{margin:0}
+#records *{box-sizing:border-box;min-width:0}
+#records h1,#records h2,#records h3{font-family:var(--title);font-weight:700;line-height:1.15;margin:0}
+#records h1{font-size:clamp(34px,6vw,52px)}
+#records h2{font-size:28px;margin:52px 0 14px;padding-top:14px;border-top:3px solid var(--mark);scroll-margin-top:12px}
+#records h3{font-size:20px;margin-bottom:6px}
+#records p{margin:8px 0;max-width:68ch}
+#records .mute{color:var(--mute)}
+#records p+.grid,#records .pick+.grid{margin-top:20px}
+#records .note{background:var(--soft);border:1px solid var(--line);padding:10px 14px;margin:16px 0}
+#records .pick{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+#records button,#records input{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:3px;min-height:44px;padding:6px 14px}
+#records button{cursor:pointer}
+#records button:hover{border-color:var(--ink)}
+#records button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600}
+#records :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#records input{width:min(100%,340px);display:block;margin-top:4px}
+#records .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:30px 40px}
+#records ol{list-style:none;margin:0;padding:0}
+#records li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;padding:5px 0;border-top:1px solid var(--line);align-items:baseline}
+#records li span:last-child{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;text-align:right}
+#records li .no{color:var(--mute);font-variant-numeric:tabular-nums}
+#records li.one .who{color:var(--gold);font-weight:600}
+#records .who{overflow-wrap:anywhere}
+#records details{border-top:1px solid var(--line)}
+#records summary{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) 92px 74px;gap:12px;padding:10px 0;min-height:44px;cursor:pointer;align-items:baseline;list-style:none}
+#records summary::-webkit-details-marker{display:none}
+#records summary:hover{background:var(--soft)}
+#records summary .who{color:var(--gold);font-weight:600}
+#records summary .date,#records summary .more{color:var(--mute);font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+#records details ol{padding:0 0 14px 20px;max-width:560px}
+#records details.flat summary{cursor:default}
+#records .small{min-height:44px;padding:4px 12px;margin-top:8px;font-size:15px}
+@media(max-width:600px){#records summary{grid-template-columns:minmax(0,1fr) fit-content(58%);gap:2px 12px}#records summary>:nth-child(2){text-align:right}#records summary .date,#records summary .more{text-align:left}#records summary .more{text-align:right}}
+@media(prefers-color-scheme:light){#records.auto{--paper:#fbf1c7;--ink:#3c3836;--soft:#f2e5bc;--line:#d5c4a1;--mute:#665c54;--mark:#9d0006;--gold:#8f3f00}}
+</style>
+</head>
+<body>
+<main id="records">
+  <h1>The Record Book</h1>
+  <p id="rec-intro">Who got there first, the best ever, and who leads right now.</p>
+  <p class="mute" id="rec-when" role="status">Opening the book…</p>
+  <div id="rec-body" hidden>
+    <div class="pick" id="rec-side" role="group" aria-label="Whose records"></div>
+    <label>Find a player <input id="rec-find" type="search" autocomplete="off"></label>
+    <div id="rec-lists"></div>
+  </div>
+</main>
+
+<script>
+(() => {
+const FILE = 'https://raw.githubusercontent.com/Andries1985/zuluhotel_omega_3_website/records-data/records.json';
+const EVERY = 5 * 60 * 1000;                       // look for a newer file while the page is open
+
+const $ = id => document.getElementById(id);
+const SIDES = [['main', 'Everybody'], ['roleplayers', 'Role players'], ['beta', 'Beta legends']];
+let book = null, side = 'main', classe = '', find = '';
+
+// Names come from players: they only ever go in as text, never as HTML.
+function el(tag, cls, ...kids) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  for (const k of kids) if (k !== null && k !== undefined) e.append(k);
+  return e;
+}
+const button = (text, on, act) => { const b = el('button', '', text); b.type = 'button'; if (on !== null) b.setAttribute('aria-pressed', on); b.onclick = act; return b; };
+const list = x => Array.isArray(x) ? x : [];
+const part = () => (side === 'main' ? book : book[side]) || {};
+const label = p => p.name + (p.roleplayer ? ' (role player)' : '');
+
+function rows(people, from = 0, to = people.length) {
+  const ol = el('ol');
+  for (const p of people.slice(from, to))
+    ol.append(el('li', p.place === 1 ? 'one' : '', el('span', 'no', p.place + '.'), el('span', 'who', label(p)), el('span', '', p.value || p.date || '')));
+  return ol;
+}
+// the first few, and a button for the rest
+function short(people, n) {
+  const box = el('div', '', rows(people, 0, n));
+  if (people.length > n) {
+    const b = button('Show all ' + people.length, null, () => box.replaceChildren(rows(people)));
+    b.className = 'small'; box.append(b);
+  }
+  return box;
+}
+// one line per record that opens to everybody on it
+function line(what, people, values) {
+  const first = people[0], more = people.length - 1;
+  const d = el('details', more ? '' : 'flat');
+  d.append(el('summary', '', el('span', '', what), el('span', 'who', first.place === 1 ? label(first) : '-'),
+    el('span', 'date', (values && first.value) || first.date || ''), el('span', 'more', more ? '+' + more + ' more' : '')));
+  if (more) d.addEventListener('toggle', () => { if (d.open && d.children.length < 2) d.append(rows(people)); });
+  else d.querySelector('summary').onclick = e => e.preventDefault();
+  return d;
+}
+const section = (title, ...kids) => el('section', '', el('h2', '', title), ...kids);
+
+function drawClasses(p) {
+  const names = Object.keys(p.classes || {}).sort();
+  if (!names.length) return null;
+  if (!names.includes(classe)) classe = names[0];
+  const box = el('div'), pick = el('div', 'pick');
+  pick.setAttribute('role', 'group'); pick.setAttribute('aria-label', 'Class');
+  const draw = () => {
+    pick.replaceChildren(...names.map(n => button(n, n === classe, () => { classe = n; draw(); [...pick.children].find(b => b.textContent === n).focus(); })));
+    const levels = Object.keys(p.classes[classe]).sort((a, b) => b - a);
+    box.replaceChildren(...levels.map(l => el('div', '', el('h3', '', 'Level ' + l), short(p.classes[classe][l], 5))));
+  };
+  box.className = 'grid'; draw();
+  return section('Class levels', el('p', 'mute', 'Everyone who reached a level from training alone, in the order they got there.'), pick, box);
+}
+function drawTops(title, about, all, n) {
+  if (!all.length) return null;
+  return section(title, el('p', 'mute', about), el('div', 'grid', ...all.map(r => el('div', '', el('h3', '', r.what), short(r.people, n)))));
+}
+function drawLists(p) {
+  const groups = new Map();
+  for (const l of list(p.lists)) { if (!groups.has(l.group)) groups.set(l.group, []); groups.get(l.group).push(l); }
+  return [...groups].map(([g, ls]) => section(g, ...ls.map(l => line(l.what, l.people))));
+}
+function drawBest(p) {
+  const all = list(p.best), kinds = all.filter(r => r.what.startsWith('Heaviest ')), rest = all.filter(r => !kinds.includes(r));
+  return [drawTops('Best ever', 'These records can be beaten. On a tie, whoever got there first stays ahead.', rest, 3),
+    kinds.length ? section('Heaviest of each kind', ...kinds.map(r => line(r.what.slice(9), r.people, true))) : null];
+}
+function drawFirsts(p) {
+  const all = list(p.firsts);
+  return all.length ? section('Shard firsts', ...all.map(f => line(f.what, [{ place: 1, name: f.name, date: f.date }]))) : null;
+}
+function drawPlayer(p) {
+  const want = find.toLowerCase(), hits = [];
+  const look = (group, what, people) => { for (const x of people) if (x.name.toLowerCase().includes(want)) hits.push([x, group, what]); };
+  for (const [c, ls] of Object.entries(p.classes || {})) for (const [l, people] of Object.entries(ls)) look('Class levels', c + ' level ' + l, people);
+  for (const l of list(p.lists)) look(l.group, l.what, l.people);
+  for (const f of list(p.firsts)) look('Shard firsts', f.what, [{ place: 1, name: f.name, date: f.date }]);
+  for (const b of list(p.best)) look('Best ever', b.what, b.people);
+  for (const b of list(p.now)) look('Right now', b.what, b.people);
+  if (!hits.length) return [section('No entries', el('p', '', 'Nobody by that name is on these lists.'))];
+  const by = new Map();
+  for (const h of hits) { const n = h[0].name; if (!by.has(n)) by.set(n, []); by.get(n).push(h); }
+  return [...by].slice(0, 20).map(([n, hs]) => { const ol = el('ol');
+    for (const [x, g, w] of hs) ol.append(el('li', x.place === 1 ? 'one' : '', el('span', 'no', x.place + '.'), el('span', 'who', w), el('span', '', x.value || x.date || g)));
+    return section(n, ol); });
+}
+
+function drawSides() {
+  $('rec-side').replaceChildren(...SIDES.map(([k, t]) => button(t, k === side, () => { side = k; drawSides(); draw(); $('rec-side').children[SIDES.findIndex(s => s[0] === k)].focus(); })));
+}
+function draw() {
+  const p = part();
+  let out;
+  if (find.length > 1) out = drawPlayer(p);
+  else out = [drawClasses(p), drawTops('Right now', 'The ten who lead at this moment.', list(p.now), 3), ...drawBest(p), drawFirsts(p), ...drawLists(p)];
+  out = out.filter(Boolean);
+  if (!out.length) out = [el('div', 'note', side === 'beta' ? 'The beta legends appear here once the beta ends.' : side === 'roleplayers' ? 'No role player is in the book yet.' : 'The book is still empty. Be the first in it!')];
+  if (!book.open && side !== 'beta') out.unshift(el('div', 'note', 'The book is closed at the moment. Nothing new is recorded until it opens again.'));
+  $('rec-lists').replaceChildren(...out);
+}
+function show(data) {
+  const first = !book; book = data;
+  $('rec-when').textContent = 'Last change: ' + (data.updated || 'unknown') + ' (server time)';
+  $('rec-body').hidden = false;
+  if (first) drawSides();
+  draw();
+}
+async function load() {
+  try {
+    const r = await fetch(FILE, { cache: 'no-cache' });
+    if (!r.ok) throw new Error(r.status);
+    const data = await r.json();
+    if (!book || data.updated !== book.updated) show(data);
+  } catch (e) {
+    if (!book) $('rec-when').textContent = "The record book can't be reached right now. Please try again in a few minutes.";
+  }
+}
+
+$('rec-find').oninput = e => { find = e.target.value.trim(); if (book) draw(); };
+load();
+setInterval(load, EVERY);
+})();
+</script>
+</body>
+</html>
