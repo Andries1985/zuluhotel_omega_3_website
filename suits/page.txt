@@ -1,0 +1,49 @@
+<div class="head"><div class="wrap">
+ <div class="bar"><h2 class="top" id="title">Choose your class</h2>
+  <button id="home-b" hidden>All classes</button></div>
+ <div class="bar" id="tools" style="margin-top:12px" hidden>
+  <label for="name" style="flex:1 1 260px;max-width:420px">Suit name<input id="name" maxlength="80" autocomplete="off"></label>
+  <button id="save" class="go">Save suit</button><button id="copy">Save as a new suit</button><button id="undo">Undo</button></div>
+ <div id="pick" role="group" aria-label="Change to a saved suit" hidden></div>
+ <div id="say" role="status"></div></div></div>
+<div class="wrap">
+<section id="home"><p>Pick a class to see what it can wear. Change every piece, add your buffs and watch your stats and protections. Your suits are kept in this browser.</p><div class="classes" id="classes"><p class="load">Opening the wardrobe…</p></div></section>
+<div id="edit" hidden>
+<div class="shard" hidden><fieldset class="side" aria-label="Shard"><label for="sh-live"><input type="radio" name="shard" id="sh-live" value="live">Live</label><label for="sh-beta"><input type="radio" name="shard" id="sh-beta" value="beta">Beta</label></fieldset><p id="shard-t"></p></div>
+<div id="diff" hidden></div>
+<main>
+ <section class="left" aria-label="The character">
+  <div class="doll"><div><div id="box"><canvas id="doll" width="262" height="324" role="img" aria-label="Paperdoll"></canvas></div>
+   <label class="tick"><input type="checkbox" id="norobe">Look under the robe</label>
+   <button class="own" id="to-skills">Stats and skills</button></div><dl id="figs"></dl></div>
+  <canvas id="prots" width="510" height="400" role="img" aria-label="Protection window"></canvas>
+  <div id="goals"><h2>95% in everything?</h2>
+   <p id="goal-t"></p>
+   <table><thead id="ghead"></thead><tbody id="gbody"></tbody></table>
+   <p class="why" id="shrine">Poison without a jewel is 3 at most, from the Poison Element leather that shrines give. That is not loot, so it is not in the list.</p></div>
+ </section>
+ <section aria-label="Buffs and gear"><div id="buffs"><h2>Buffs</h2>
+  <p class="why" style="margin-top:4px">They go on from top to bottom. When two raise the same thing, the first one stays and the later one does nothing.</p>
+  <div class="acts" id="buff-p"></div><ul id="buff-l"></ul>
+  <label class="add" for="buff-a">Add a buff<select id="buff-a"></select></label></div>
+  <div class="bar" style="margin-bottom:10px"><h2 style="flex:1 1 200px;align-self:center">What you are wearing</h2>
+  <button id="best" class="go"></button><button id="def"></button><button id="bare">Take everything off</button></div>
+  <p class="why" id="best-t" style="margin:0 0 12px" hidden></p>
+  <ul class="gear" id="gear"></ul></section>
+</main>
+<div class="two">
+ <section hidden><h2>What to test</h2><p id="test-t"></p>
+  <div class="bows" id="bows"></div>
+  <label for="slayer">Slayer (the test monster is an Orc)<select id="slayer"></select></label>
+  <label for="note" style="margin-top:12px">Note for the test<textarea id="note" maxlength="2000" placeholder="For example: compare with the DEX suit"></textarea></label></section>
+ <section><h2>Saved suits</h2><ul class="suits" id="suits"><li class="d">Looking for your saved suits…</li></ul></section>
+</div>
+<section class="win" id="char" aria-labelledby="char-t"><div class="in">
+ <div class="plate"><h2 id="char-t" tabindex="-1">Your stats and skills</h2></div>
+ <div class="pan"><h3>Stats, without your gear</h3><div class="stats" id="stats"></div><p class="lvl" id="lvl"></p><p id="lvl-t"></p></div>
+ <div class="pan"><h3>Skills (Base Values)</h3><p id="sk-t"></p>
+  <div class="acts" style="margin-top:8px"><button id="sk-max"></button></div>
+  <div class="skills" id="skills"></div></div>
+</div></section>
+</div></div>
+<div id="pop" role="tooltip" hidden></div>
