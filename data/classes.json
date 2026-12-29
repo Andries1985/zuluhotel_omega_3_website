@@ -1,0 +1,914 @@
+{
+ "Bard": {
+  "line": "Songs that calm, provoke and lift a whole party.",
+  "about": [
+   "Control crowds with Peacemaking, turn creatures against each other with Provocation, and support allies with archaic verses.",
+   "Level 1 unlocks the ability to perform archaic verses. Higher Bard levels widen Peacemaking’s area and restore more stamina while playing."
+  ],
+  "skills": [
+   "Begging",
+   "Cartography",
+   "Enticement",
+   "Herding",
+   "Musicianship",
+   "Peacemaking",
+   "Provocation",
+   "Taste Identification"
+  ],
+  "rule": [
+   "Reach both the combined effective skill points and the minimum share shown for your eight class skills. The game rounds the required share down to whole skill points."
+  ],
+  "levels": [
+   [
+    "Level",
+    "Average class skill",
+    "Combined class skill points",
+    "Share of counted skills",
+    "Class skill gain",
+    "Peacemaking area multiplier",
+    "Stamina per recovery tick"
+   ],
+   [
+    "1",
+    "75",
+    "600",
+    "60%",
+    "×1.25",
+    "×1.25",
+    "15"
+   ],
+   [
+    "2",
+    "90",
+    "720",
+    "68%",
+    "×1.5",
+    "×1.5",
+    "20"
+   ],
+   [
+    "3",
+    "105",
+    "840",
+    "76%",
+    "×1.75",
+    "×1.75",
+    "25"
+   ],
+   [
+    "4",
+    "120",
+    "960",
+    "84%",
+    "×2",
+    "×2",
+    "30"
+   ],
+   [
+    "5",
+    "135",
+    "1080",
+    "92%",
+    "×2.25",
+    "×2.25",
+    "35"
+   ],
+   [
+    "6",
+    "150",
+    "1200",
+    "100%",
+    "×2.5",
+    "×2.5",
+    "40"
+   ]
+  ],
+  "cannot": [
+   "shields",
+   "platemail"
+  ]
+ },
+ "Bladesinger": {
+  "line": "A blade in one hand and a song on the lips.",
+  "about": [
+   "Fight in melee and control groups of creatures with barding skills.",
+   "Bladesinger levels reduce incoming creature melee damage and restore more stamina while playing an instrument."
+  ],
+  "skills": [
+   "Anatomy",
+   "Enticement",
+   "Fencing",
+   "Musicianship",
+   "Peacemaking",
+   "Provocation",
+   "Swordsmanship",
+   "Tactics"
+  ],
+  "rule": [
+   "Reach both the combined effective skill points and the minimum share shown for your eight class skills. The game rounds the required share down to whole skill points."
+  ],
+  "levels": [
+   [
+    "Level",
+    "Average class skill",
+    "Combined class skill points",
+    "Share of counted skills",
+    "Class skill gain",
+    "Creature melee damage reduction",
+    "Stamina per recovery tick"
+   ],
+   [
+    "1",
+    "75",
+    "600",
+    "60%",
+    "×1.25",
+    "5%",
+    "15"
+   ],
+   [
+    "2",
+    "90",
+    "720",
+    "68%",
+    "×1.5",
+    "10%",
+    "20"
+   ],
+   [
+    "3",
+    "105",
+    "840",
+    "76%",
+    "×1.75",
+    "15%",
+    "25"
+   ],
+   [
+    "4",
+    "120",
+    "960",
+    "84%",
+    "×2",
+    "20%",
+    "30"
+   ],
+   [
+    "5",
+    "135",
+    "1080",
+    "92%",
+    "×2.25",
+    "25%",
+    "35"
+   ],
+   [
+    "6",
+    "150",
+    "1200",
+    "100%",
+    "×2.5",
+    "30%",
+    "40"
+   ]
+  ],
+  "cannot": [
+   "shields",
+   "leather and studded armor",
+   "items that give Intelligence"
+  ]
+ },
+ "Crafter": {
+  "line": "Makes what everybody else wears and swings.",
+  "about": [
+   "Gather materials and use them to make equipment, tools, and supplies.",
+   "Crafter levels improve the Blacksmithy roll for melting down equipment and increase the calculated ingot return, up to the salvage limit."
+  ],
+  "skills": [
+   "Arms Lore",
+   "Blacksmithy",
+   "Bowcraft and Fletching",
+   "Carpentry",
+   "Lumberjacking",
+   "Mining",
+   "Tailoring",
+   "Tinkering"
+  ],
+  "rule": [
+   "Reach both the combined effective skill points and the minimum share shown for your eight class skills. The game rounds the required share down to whole skill points. Magery and Musicianship are excluded from the Crafter share calculation."
+  ],
+  "levels": [
+   [
+    "Level",
+    "Average class skill",
+    "Combined class skill points",
+    "Share of counted skills",
+    "Class skill gain",
+    "Smelting ingot return multiplier before cap"
+   ],
+   [
+    "1",
+    "75",
+    "600",
+    "60%",
+    "×1.25",
+    "×1.25"
+   ],
+   [
+    "2",
+    "90",
+    "720",
+    "68%",
+    "×1.5",
+    "×1.5"
+   ],
+   [
+    "3",
+    "105",
+    "840",
+    "76%",
+    "×1.75",
+    "×1.75"
+   ],
+   [
+    "4",
+    "120",
+    "960",
+    "84%",
+    "×2",
+    "×2"
+   ],
+   [
+    "5",
+    "135",
+    "1080",
+    "92%",
+    "×2.25",
+    "×2.25"
+   ],
+   [
+    "6",
+    "150",
+    "1200",
+    "100%",
+    "×2.5",
+    "×2.5"
+   ]
+  ],
+  "cannot": []
+ },
+ "Mage": {
+  "line": "Commands every circle of magic.",
+  "about": [
+   "Specialize in spellcasting, with Alchemy and Inscription for supplies and scrolls.",
+   "Mage levels increase effects such as healing and field duration through magical efficiency. They also raise astral weapon damage against creatures."
+  ],
+  "skills": [
+   "Alchemy",
+   "Evaluating Intelligence",
+   "Inscription",
+   "Item Identification",
+   "Magery",
+   "Meditation",
+   "Magic Resistance",
+   "Spirit Speak"
+  ],
+  "rule": [
+   "Reach both the combined effective skill points and the minimum share shown for your eight class skills. The game rounds the required share down to whole skill points."
+  ],
+  "levels": [
+   [
+    "Level",
+    "Average class skill",
+    "Combined class skill points",
+    "Share of counted skills",
+    "Class skill gain",
+    "Magical efficiency multiplier",
+    "Astral damage multiplier against creatures"
+   ],
+   [
+    "1",
+    "75",
+    "600",
+    "60%",
+    "×1.25",
+    "×1.25",
+    "×1.25"
+   ],
+   [
+    "2",
+    "90",
+    "720",
+    "68%",
+    "×1.5",
+    "×1.5",
+    "×1.5"
+   ],
+   [
+    "3",
+    "105",
+    "840",
+    "76%",
+    "×1.75",
+    "×1.75",
+    "×1.75"
+   ],
+   [
+    "4",
+    "120",
+    "960",
+    "84%",
+    "×2",
+    "×2",
+    "×2"
+   ],
+   [
+    "5",
+    "135",
+    "1080",
+    "92%",
+    "×2.25",
+    "×2.25",
+    "×2.25"
+   ],
+   [
+    "6",
+    "150",
+    "1200",
+    "100%",
+    "×2.5",
+    "×2.5",
+    "×2.5"
+   ]
+  ],
+  "cannot": [
+   "shields",
+   "bone armor",
+   "ringmail",
+   "chainmail",
+   "platemail",
+   "items that give Strength or Dexterity",
+   "pieces with a metal prefix"
+  ]
+ },
+ "Mystic Archer": {
+  "line": "Bow and spellbook, and both of them hurt.",
+  "about": [
+   "Combine Archery with Magery. Evaluating Intelligence also contributes to bow damage.",
+   "Mystic Archer levels boost magical efficiency. The long-range Archery damage penalty starts beyond 10 tiles plus one tile per Mystic Archer level."
+  ],
+  "skills": [
+   "Archery",
+   "Cooking",
+   "Evaluating Intelligence",
+   "Fishing",
+   "Tracking",
+   "Magery",
+   "Magic Resistance",
+   "Meditation"
+  ],
+  "rule": [
+   "Reach both the combined effective skill points and the minimum share shown for your eight class skills. The game rounds the required share down to whole skill points."
+  ],
+  "levels": [
+   [
+    "Level",
+    "Average class skill",
+    "Combined class skill points",
+    "Share of counted skills",
+    "Class skill gain",
+    "Magical efficiency multiplier",
+    "Long-range penalty starts beyond"
+   ],
+   [
+    "1",
+    "75",
+    "600",
+    "60%",
+    "×1.25",
+    "×1.25",
+    "11 tiles"
+   ],
+   [
+    "2",
+    "90",
+    "720",
+    "68%",
+    "×1.5",
+    "×1.5",
+    "12 tiles"
+   ],
+   [
+    "3",
+    "105",
+    "840",
+    "76%",
+    "×1.75",
+    "×1.75",
+    "13 tiles"
+   ],
+   [
+    "4",
+    "120",
+    "960",
+    "84%",
+    "×2",
+    "×2",
+    "14 tiles"
+   ],
+   [
+    "5",
+    "135",
+    "1080",
+    "92%",
+    "×2.25",
+    "×2.25",
+    "15 tiles"
+   ],
+   [
+    "6",
+    "150",
+    "1200",
+    "100%",
+    "×2.5",
+    "×2.5",
+    "16 tiles"
+   ]
+  ],
+  "cannot": [
+   "shields",
+   "platemail",
+   "items that give Strength",
+   "pieces with a metal prefix"
+  ]
+ },
+ "Paladin": {
+  "line": "Shield, steel and holy magic on the front line.",
+  "about": [
+   "Use melee weapons, Parrying, and Magery to hold the front line.",
+   "Paladin levels reduce melee damage from creatures and other players. The reduction against players starts at level 2."
+  ],
+  "skills": [
+   "Swordsmanship",
+   "Parrying",
+   "Tactics",
+   "Magery",
+   "Evaluating Intelligence",
+   "Meditation",
+   "Magic Resistance",
+   "Mace Fighting"
+  ],
+  "rule": [
+   "Reach both the combined effective skill points and the minimum share shown for your eight class skills. The game rounds the required share down to whole skill points."
+  ],
+  "levels": [
+   [
+    "Level",
+    "Average class skill",
+    "Combined class skill points",
+    "Share of counted skills",
+    "Class skill gain",
+    "Creature melee damage reduction",
+    "Player melee damage reduction"
+   ],
+   [
+    "1",
+    "75",
+    "600",
+    "60%",
+    "×1.25",
+    "5%",
+    "0%"
+   ],
+   [
+    "2",
+    "90",
+    "720",
+    "68%",
+    "×1.5",
+    "10%",
+    "5%"
+   ],
+   [
+    "3",
+    "105",
+    "840",
+    "76%",
+    "×1.75",
+    "15%",
+    "10%"
+   ],
+   [
+    "4",
+    "120",
+    "960",
+    "84%",
+    "×2",
+    "20%",
+    "15%"
+   ],
+   [
+    "5",
+    "135",
+    "1080",
+    "92%",
+    "×2.25",
+    "25%",
+    "20%"
+   ],
+   [
+    "6",
+    "150",
+    "1200",
+    "100%",
+    "×2.5",
+    "30%",
+    "25%"
+   ]
+  ],
+  "cannot": [
+   "leather and studded armor",
+   "bone armor",
+   "ringmail",
+   "items that give Dexterity"
+  ]
+ },
+ "Powerplayer": {
+  "line": "A bit of everything, master of nothing.",
+  "about": [
+   "Train across combat, magic, crafting, and utility skills for a generalist build.",
+   "The Powerplayer bonus starts at level 2 and increases training gains across all skills as you advance."
+  ],
+  "skills": [
+   "Anatomy",
+   "Fencing",
+   "Healing",
+   "Mace Fighting",
+   "Parrying",
+   "Swordsmanship",
+   "Tactics",
+   "Wrestling",
+   "Detecting Hidden",
+   "Hiding",
+   "Lockpicking",
+   "Poisoning",
+   "Remove Trap",
+   "Snooping",
+   "Stealing",
+   "Stealth",
+   "Throwing",
+   "Animal Lore",
+   "Animal Taming",
+   "Archery",
+   "Camping",
+   "Cooking",
+   "Fishing",
+   "Tracking",
+   "Veterinary",
+   "Alchemy",
+   "Evaluating Intelligence",
+   "Inscription",
+   "Item Identification",
+   "Magery",
+   "Meditation",
+   "Magic Resistance",
+   "Spirit Speak",
+   "Arms Lore",
+   "Blacksmithy",
+   "Bowcraft and Fletching",
+   "Carpentry",
+   "Lumberjacking",
+   "Mining",
+   "Tailoring",
+   "Tinkering",
+   "Begging",
+   "Cartography",
+   "Enticement",
+   "Herding",
+   "Musicianship",
+   "Peacemaking",
+   "Provocation",
+   "Taste Identification",
+   "Forensic Evaluation"
+  ],
+  "rule": [
+   "Powerplayer levels use the combined effective points across all 50 listed skills."
+  ],
+  "levels": [
+   [
+    "Level",
+    "Average skill",
+    "Combined skill points",
+    "All-skill gain"
+   ],
+   [
+    "1",
+    "75",
+    "3750",
+    "×1"
+   ],
+   [
+    "2",
+    "90",
+    "4500",
+    "×1.1"
+   ],
+   [
+    "3",
+    "105",
+    "5250",
+    "×1.2"
+   ],
+   [
+    "4",
+    "120",
+    "6000",
+    "×1.3"
+   ],
+   [
+    "5",
+    "135",
+    "6750",
+    "×1.4"
+   ],
+   [
+    "6",
+    "150",
+    "7500",
+    "×1.5"
+   ]
+  ],
+  "cannot": []
+ },
+ "Ranger": {
+  "line": "Bow in hand, beasts at heel.",
+  "about": [
+   "Tame and care for combat pets, track creatures, and fight with a bow.",
+   "Ranger levels make taming and pet resurrection rolls easier and give successful pet bandages a chance to restore all lost health. Each level also adds one tile before the long-range Archery damage penalty applies."
+  ],
+  "skills": [
+   "Animal Lore",
+   "Animal Taming",
+   "Archery",
+   "Camping",
+   "Cooking",
+   "Fishing",
+   "Tracking",
+   "Veterinary"
+  ],
+  "rule": [
+   "Reach both the combined effective skill points and the minimum share shown for your eight class skills. The game rounds the required share down to whole skill points. Forensic Evaluation is excluded from the Ranger share calculation."
+  ],
+  "levels": [
+   [
+    "Level",
+    "Average class skill",
+    "Combined class skill points",
+    "Share of counted skills",
+    "Class skill gain",
+    "Taming and pet resurrection roll difficulty",
+    "Full heal chance on successful pet bandage",
+    "Long-range penalty starts beyond"
+   ],
+   [
+    "1",
+    "75",
+    "600",
+    "60%",
+    "×1.25",
+    "−2",
+    "3%",
+    "15 tiles"
+   ],
+   [
+    "2",
+    "90",
+    "720",
+    "68%",
+    "×1.5",
+    "−4",
+    "6%",
+    "16 tiles"
+   ],
+   [
+    "3",
+    "105",
+    "840",
+    "76%",
+    "×1.75",
+    "−6",
+    "9%",
+    "17 tiles"
+   ],
+   [
+    "4",
+    "120",
+    "960",
+    "84%",
+    "×2",
+    "−8",
+    "12%",
+    "18 tiles"
+   ],
+   [
+    "5",
+    "135",
+    "1080",
+    "92%",
+    "×2.25",
+    "−10",
+    "15%",
+    "19 tiles"
+   ],
+   [
+    "6",
+    "150",
+    "1200",
+    "100%",
+    "×2.5",
+    "−12",
+    "18%",
+    "20 tiles"
+   ]
+  ],
+  "cannot": [
+   "shields",
+   "platemail",
+   "items that give Strength"
+  ]
+ },
+ "Thief": {
+  "line": "In and out before you miss it.",
+  "about": [
+   "Sneak past enemies, pick locks, disarm traps, and steal. Throwing and Tactics are class skills on this shard.",
+   "From level 1, Thieves can move 50% farther after a successful Stealth check, rounded down to whole steps."
+  ],
+  "skills": [
+   "Hiding",
+   "Lockpicking",
+   "Poisoning",
+   "Remove Trap",
+   "Stealing",
+   "Stealth",
+   "Throwing",
+   "Tactics"
+  ],
+  "rule": [
+   "Reach both the combined effective skill points and the minimum share shown for your eight class skills. The game rounds the required share down to whole skill points. Detecting Hidden and Snooping are excluded from the Thief share calculation."
+  ],
+  "levels": [
+   [
+    "Level",
+    "Average class skill",
+    "Combined class skill points",
+    "Share of counted skills",
+    "Class skill gain",
+    "Stealth steps multiplier"
+   ],
+   [
+    "1",
+    "75",
+    "600",
+    "60%",
+    "×1.25",
+    "×1.5"
+   ],
+   [
+    "2",
+    "90",
+    "720",
+    "68%",
+    "×1.5",
+    "×1.5"
+   ],
+   [
+    "3",
+    "105",
+    "840",
+    "76%",
+    "×1.75",
+    "×1.5"
+   ],
+   [
+    "4",
+    "120",
+    "960",
+    "84%",
+    "×2",
+    "×1.5"
+   ],
+   [
+    "5",
+    "135",
+    "1080",
+    "92%",
+    "×2.25",
+    "×1.5"
+   ],
+   [
+    "6",
+    "150",
+    "1200",
+    "100%",
+    "×2.5",
+    "×1.5"
+   ]
+  ],
+  "cannot": [
+   "shields, except bucklers",
+   "bone armor",
+   "ringmail",
+   "chainmail",
+   "platemail",
+   "items that give Intelligence"
+  ]
+ },
+ "Warrior": {
+  "line": "The wall that hits back.",
+  "about": [
+   "Specialize in melee weapons, Parrying, and bandage healing.",
+   "Warrior levels reduce incoming creature melee damage and increase health restored by successful Healing bandages."
+  ],
+  "skills": [
+   "Anatomy",
+   "Fencing",
+   "Healing",
+   "Mace Fighting",
+   "Parrying",
+   "Swordsmanship",
+   "Tactics",
+   "Wrestling"
+  ],
+  "rule": [
+   "Reach both the combined effective skill points and the minimum share shown for your eight class skills. The game rounds the required share down to whole skill points."
+  ],
+  "levels": [
+   [
+    "Level",
+    "Average class skill",
+    "Combined class skill points",
+    "Share of counted skills",
+    "Class skill gain",
+    "Creature melee damage reduction",
+    "Bandage healing multiplier"
+   ],
+   [
+    "1",
+    "75",
+    "600",
+    "60%",
+    "×1.25",
+    "10%",
+    "×1.25"
+   ],
+   [
+    "2",
+    "90",
+    "720",
+    "68%",
+    "×1.5",
+    "20%",
+    "×1.5"
+   ],
+   [
+    "3",
+    "105",
+    "840",
+    "76%",
+    "×1.75",
+    "30%",
+    "×1.75"
+   ],
+   [
+    "4",
+    "120",
+    "960",
+    "84%",
+    "×2",
+    "40%",
+    "×2"
+   ],
+   [
+    "5",
+    "135",
+    "1080",
+    "92%",
+    "×2.25",
+    "50%",
+    "×2.25"
+   ],
+   [
+    "6",
+    "150",
+    "1200",
+    "100%",
+    "×2.5",
+    "60%",
+    "×2.5"
+   ]
+  ],
+  "cannot": [
+   "items that give Intelligence"
+  ]
+ }
+}
